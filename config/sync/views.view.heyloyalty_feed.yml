@@ -1660,7 +1660,7 @@ display:
               raw_output: false
               as_array: false
       display_extenders: {  }
-      path: heyloyalty-v2
+      path: heyloyalty-feed-v2
     cache_metadata:
       max-age: -1
       contexts:
