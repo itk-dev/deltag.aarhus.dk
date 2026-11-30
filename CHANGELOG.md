@@ -6,6 +6,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+* Added www.survey-xact.dk to the accepted iframe domains
+
 * [PR-694](https://github.com/itk-dev/deltag.aarhus.dk/pull/694)
   Added CPR lookup audit logging
 
