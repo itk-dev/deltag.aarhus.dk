@@ -187,12 +187,12 @@ BODY,
     // PAST content (completed) - one of each type.
     $this->updateNodeProjectReference('node:hearing:Hearing1', $timelineProject, '-2 months');
     $this->updateNodeProjectReference('node:dialogue:Test Dialogue - proposals full', $timelineProject, '-45 days');
-    $this->updateNodeProjectReference('node:decision:En vigtig afgørelse', $timelineProject, '-1 month');
+    $this->updateNodeProjectReference('node:decision:En vigtig offentliggørelse', $timelineProject, '-1 month');
     $this->updateNodeProjectReference('public_meeting:fixture-1', $timelineProject, '-8 months');
 
     // FUTURE content (upcoming) - one of each type to test hover color reveal.
     $this->updateNodeProjectReference('node:hearing:Hearing2', $timelineProject, '+2 months');
-    $this->updateNodeProjectReference('node:decision:En ny afgørelse afvist', $timelineProject, '+4 months');
+    $this->updateNodeProjectReference('node:decision:En ny offentliggørelse afvist', $timelineProject, '+4 months');
     $this->updateNodeProjectReference('node:dialogue:Test Dialogue - name and email', $timelineProject, '+5 months');
     $this->updateNodeProjectReference('public_meeting:fixture-future', $timelineProject);
 
