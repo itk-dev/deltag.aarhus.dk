@@ -9,9 +9,9 @@ dependencies:
     - node
     - user
 id: project_decisions
-label: Projektafgørelser
+label: Projektoffentliggørelser
 module: views
-description: 'En liste af alle tidligere afgørelser for projektet'
+description: 'En liste af alle tidligere offentliggørelser for projektet'
 tag: ''
 base_table: node_field_data
 base_field: nid
@@ -278,7 +278,7 @@ display:
           admin_label: ''
           plugin_id: text_custom
           empty: false
-          content: '<h3>Afgørelser i projektet</h3>'
+          content: '<h3>Offentliggørelser i projektet</h3>'
           tokenize: false
       footer: {  }
       display_extenders: {  }
