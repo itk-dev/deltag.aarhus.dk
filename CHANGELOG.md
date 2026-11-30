@@ -6,6 +6,10 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+* [PR-701](https://github.com/itk-dev/deltag.aarhus.dk/pull/701)
+  * Added Advanced Queue Add-ons module
+  * Updated project template
+  * Added missing config for log_stdout
 * [PR-694](https://github.com/itk-dev/deltag.aarhus.dk/pull/694)
   Added CPR lookup audit logging
 
