@@ -6,6 +6,11 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.18.5] - 2026-11-30
+
+* Updated the itkdev-docker templates. nginx blocks the Drupal maintenance scripts
+  and sends only valid CSS and JS aggregate names to PHP.
+
 ## [4.18.3] - 2026-11-19
 
 * [PR-700] (<https://github.com/itk-dev/deltag.aarhus.dk/pull/700>)
@@ -903,7 +908,8 @@ Updated drupal core 8.6.16
 
 Initial release
 
-[Unreleased]: https://github.com/itk-dev/hoeringsportal/compare/4.17.9...HEAD
+[Unreleased]: https://github.com/itk-dev/hoeringsportal/compare/4.18.5...HEAD
+[4.18.5]: https://github.com/itk-dev/hoeringsportal/compare/4.18.3...4.18.5
 [4.17.9]: https://github.com/itk-dev/hoeringsportal/compare/4.17.8...4.17.9
 [4.17.7]: https://github.com/itk-dev/hoeringsportal/compare/4.17.5...4.17.7
 [4.17.5]: https://github.com/itk-dev/hoeringsportal/compare/4.17.4...4.17.5
