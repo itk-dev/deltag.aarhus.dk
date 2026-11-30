@@ -1,0 +1,20 @@
+views.row.hoeringsportal_data_field:
+  type: views_row
+  label: 'Field row (with array support)'
+  mapping:
+    field_options:
+      type: sequence
+      label: 'Options'
+      sequence:
+        type: mapping
+        label: 'Row'
+        mapping:
+          alias:
+            type: string
+            label: 'Alias for ID'
+          raw_output:
+            type: boolean
+            label: 'Raw output for ID'
+          as_array:
+            type: boolean
+            label: 'Output ID as array'

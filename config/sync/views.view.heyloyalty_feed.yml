@@ -16,6 +16,7 @@ dependencies:
     - node.type.public_meeting
   module:
     - file
+    - hoeringsportal_data
     - media
     - node
     - rest
@@ -1583,6 +1584,83 @@ display:
               raw_output: false
       display_extenders: {  }
       path: heyloyalty-feed
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - request_format
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.media.field_itk_media_image_upload'
+        - 'config:field.storage.node.field_area'
+        - 'config:field.storage.node.field_hidden_dialogue'
+        - 'config:field.storage.node.field_short_description'
+        - 'config:field.storage.node.field_teaser'
+        - 'config:field.storage.node.field_type'
+  rest_export_2:
+    id: rest_export_2
+    display_title: 'REST export v2'
+    display_plugin: rest_export
+    position: 2
+    display_options:
+      pager:
+        type: none
+        options:
+          offset: 0
+      style:
+        type: serializer
+        options:
+          uses_fields: false
+          formats:
+            json: json
+      row:
+        type: hoeringsportal_data_field
+        options:
+          field_options:
+            nid:
+              alias: id
+              raw_output: false
+              as_array: false
+            title:
+              alias: ''
+              raw_output: false
+              as_array: false
+            type:
+              alias: content_type
+              raw_output: false
+              as_array: false
+            view_node:
+              alias: url
+              raw_output: false
+              as_array: false
+            field_type:
+              alias: category
+              raw_output: false
+              as_array: true
+            field_area:
+              alias: ''
+              raw_output: false
+              as_array: true
+            nothing:
+              alias: image
+              raw_output: false
+              as_array: false
+            created:
+              alias: ''
+              raw_output: false
+              as_array: false
+            created_1:
+              alias: ''
+              raw_output: false
+              as_array: false
+            nothing_1:
+              alias: teaser
+              raw_output: false
+              as_array: false
+      display_extenders: {  }
+      path: heyloyalty-v2
     cache_metadata:
       max-age: -1
       contexts:
