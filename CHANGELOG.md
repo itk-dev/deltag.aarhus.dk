@@ -6,8 +6,10 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+* [PR-703](https://github.com/itk-dev/deltag.aarhus.dk/pull/703)
+  * Changed afgørelse to offentliggørelse
 * [PR-694](https://github.com/itk-dev/deltag.aarhus.dk/pull/694)
-  Added CPR lookup audit logging
+  * Added CPR lookup audit logging
 
 ## [4.18.3] - 2026-11-19
 
