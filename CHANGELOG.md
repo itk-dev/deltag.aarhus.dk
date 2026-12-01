@@ -6,10 +6,12 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+* [PR-703](https://github.com/itk-dev/deltag.aarhus.dk/pull/703)
+  * Changed afgørelse to offentliggørelse
 * [PR-702](https://github.com/itk-dev/deltag.aarhus.dk/pull/702)
   * Added additional view page for heyloyalty with array
 * [PR-694](https://github.com/itk-dev/deltag.aarhus.dk/pull/694)
-  Added CPR lookup audit logging
+  * Added CPR lookup audit logging
 
 ## [4.18.4] - 2026-11-30
 
