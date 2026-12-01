@@ -9,3 +9,4 @@ dependencies:
   - hoeringsportal_deskpro
   - serialization
   - csv_serialization
+  - rest

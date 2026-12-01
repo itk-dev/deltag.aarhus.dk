@@ -8,12 +8,22 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 * [PR-703](https://github.com/itk-dev/deltag.aarhus.dk/pull/703)
   * Changed afgørelse to offentliggørelse
+* [PR-702](https://github.com/itk-dev/deltag.aarhus.dk/pull/702)
+  * Added additional view page for heyloyalty with array
 * [PR-694](https://github.com/itk-dev/deltag.aarhus.dk/pull/694)
   * Added CPR lookup audit logging
 
+## [4.18.4] - 2026-11-30
+
+* Updated Drupal core to 11.4.14 (security update).
+* Updated the packages with security advisories: symfony/* (v7.4.24, v7.4.25 and
+  v8.1.12), twig/twig v3.31.1 and league/csv 9.30.0.
+* Updated the itkdev-docker templates. nginx blocks the Drupal maintenance scripts
+  and sends only valid CSS and JS aggregate names to PHP.
+
 ## [4.18.3] - 2026-11-19
 
-* [PR-700] (<https://github.com/itk-dev/deltag.aarhus.dk/pull/700>)
+* [PR-700](https://github.com/itk-dev/deltag.aarhus.dk/pull/700)
   * Modified service dependency
 * [PR-697](https://github.com/itk-dev/deltag.aarhus.dk/pull/697)
   * Applied Drupal core security updates
@@ -908,7 +918,8 @@ Updated drupal core 8.6.16
 
 Initial release
 
-[Unreleased]: https://github.com/itk-dev/hoeringsportal/compare/4.17.9...HEAD
+[Unreleased]: https://github.com/itk-dev/hoeringsportal/compare/4.18.4...HEAD
+[4.18.4]: https://github.com/itk-dev/hoeringsportal/compare/4.18.3...4.18.4
 [4.17.9]: https://github.com/itk-dev/hoeringsportal/compare/4.17.8...4.17.9
 [4.17.7]: https://github.com/itk-dev/hoeringsportal/compare/4.17.5...4.17.7
 [4.17.5]: https://github.com/itk-dev/hoeringsportal/compare/4.17.4...4.17.5
