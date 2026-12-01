@@ -14,9 +14,9 @@ dependencies:
     - taxonomy
     - user
 id: all_decisions
-label: 'Alle afgørelser'
+label: 'Alle offentliggørelser'
 module: views
-description: 'En liste af alle tidligere afgørelser'
+description: 'En liste af alle tidligere offentliggørelser'
 tag: ''
 base_table: node_field_data
 base_field: nid
