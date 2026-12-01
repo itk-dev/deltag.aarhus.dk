@@ -6,6 +6,10 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+* [PR-701](https://github.com/itk-dev/deltag.aarhus.dk/pull/701)
+  * Added Advanced Queue Add-ons module
+  * Updated project template
+  * Added missing config for log_stdout
 * [PR-703](https://github.com/itk-dev/deltag.aarhus.dk/pull/703)
   * Added survey-xact to the accepted iframe domains
 * [PR-694](https://github.com/itk-dev/deltag.aarhus.dk/pull/694)
