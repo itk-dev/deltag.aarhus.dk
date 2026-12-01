@@ -19,7 +19,7 @@ dependencies:
     - system
     - view_unpublished
 id: decision_editor
-label: Afgørelsesredaktør
+label: Offentliggørelsesredaktør
 weight: -3
 is_admin: null
 permissions:

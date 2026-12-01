@@ -22,9 +22,9 @@ third_party_settings:
     unpublish_enable: false
     unpublish_required: false
     unpublish_revision: false
-name: Afgørelse
+name: Offentliggørelse
 type: decision
-description: 'En afgørelse fra et byrådsmøde. Det er muligt at tilføje filer relateret til afgørelsen og linke til høringer, projekter og andet indhold relateret til afgørelsen.'
+description: 'En offentliggørelse fra et byrådsmøde. Det er muligt at tilføje filer relateret til offentliggørelsen og linke til høringer, projekter og andet indhold relateret til offentliggørelsen.'
 help: null
 new_revision: false
 preview_mode: 0
