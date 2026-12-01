@@ -28,5 +28,7 @@ settings:
   tokensupport: '0'
   width: null
   height: null
-  allowed_domains: eu.opencitiesplanner.bentley.com
+  allowed_domains: |-
+    eu.opencitiesplanner.bentley.com
+    www.survey-xact.dk
 field_type: itk_iframe
