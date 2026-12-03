@@ -6,6 +6,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+* [PR-707](https://github.com/itk-dev/deltag.aarhus.dk/pull/707)
+  Updated pretix API client
 * [PR-701](https://github.com/itk-dev/deltag.aarhus.dk/pull/701)
   * Added Advanced Queue Add-ons module
   * Updated project template
