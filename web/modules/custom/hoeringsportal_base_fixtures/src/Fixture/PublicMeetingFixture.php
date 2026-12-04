@@ -299,6 +299,25 @@ final class PublicMeetingFixture extends AbstractFixture implements DependentFix
         ],
       ],
     );
+
+    $node = $node->createDuplicate();
+    $node->set('field_public_meeting_cancelled', FALSE);
+    $node->setTitle('Future public meeting with pretix signup');
+    $node->set('field_pretix_dates', [
+      [
+        'location' => 'The future location',
+        'address' => 'Hack Kampmanns Plads 2, 8000 Aarhus C',
+        'registration_deadline_value' => (new \DateTimeImmutable('+1 year'))->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT),
+        'time_from_value' => (new \DateTimeImmutable('+1 year +1 day'))->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT),
+        'time_to_value' => (new \DateTimeImmutable('+1 year +1 day +1 hours'))->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT),
+        'spots' => 87,
+      ],
+    ]);
+    $node->set('field_hidden_signup', FALSE);
+    $node->set('field_department', [
+      $this->getReference('department:Department 1')->id(),
+    ]);
+    $node->save();
   }
 
   /**
