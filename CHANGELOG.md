@@ -6,6 +6,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.18.5] - 2026-12-07
+
 * [PR-707](https://github.com/itk-dev/deltag.aarhus.dk/pull/707)
   Updated pretix API client
 * [PR-701](https://github.com/itk-dev/deltag.aarhus.dk/pull/701)
@@ -935,7 +937,8 @@ Updated drupal core 8.6.16
 
 Initial release
 
-[Unreleased]: https://github.com/itk-dev/hoeringsportal/compare/4.18.4...HEAD
+[Unreleased]: https://github.com/itk-dev/hoeringsportal/compare/4.18.5...HEAD
+[4.18.5]: https://github.com/itk-dev/hoeringsportal/compare/4.18.4...4.18.5
 [4.18.4]: https://github.com/itk-dev/hoeringsportal/compare/4.18.3...4.18.4
 [4.17.9]: https://github.com/itk-dev/hoeringsportal/compare/4.17.8...4.17.9
 [4.17.7]: https://github.com/itk-dev/hoeringsportal/compare/4.17.5...4.17.7
