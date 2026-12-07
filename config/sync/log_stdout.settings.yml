@@ -3,3 +3,4 @@ _core:
 format: '[@severity] [@type] [@date] @message | uid: @uid | request-uri: @request_uri | refer: @referer | ip:  @ip | link: @link'
 use_stderr: '1'
 langcode: da
+severity_level: '4'
