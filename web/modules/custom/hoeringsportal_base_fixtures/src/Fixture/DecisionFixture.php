@@ -39,7 +39,7 @@ BODY,
 
     $node = Node::create([
       'type' => 'decision',
-      'title' => 'En vigtig afgørelse',
+      'title' => 'En vigtig offentliggørelse',
       'status' => TRUE,
       'field_decision' => 'vedtaget',
       'field_teaser' => 'Test teaser',
@@ -68,11 +68,11 @@ BODY,
     ]);
 
     $node->save();
-    $this->addReference('node:decision:En vigtig afgørelse', $node);
+    $this->addReference('node:decision:En vigtig offentliggørelse', $node);
 
     $node = Node::create([
       'type' => 'decision',
-      'title' => 'En ny afgørelse afvist',
+      'title' => 'En ny offentliggørelse afvist',
       'status' => TRUE,
       'field_decision' => 'afvist',
       'field_teaser' => 'Test teaser',
@@ -100,11 +100,11 @@ BODY,
     ]);
 
     $node->save();
-    $this->addReference('node:decision:En ny afgørelse afvist', $node);
+    $this->addReference('node:decision:En ny offentliggørelse afvist', $node);
 
     $node = Node::create([
       'type' => 'decision',
-      'title' => 'Afgørelse med skjult svarfrist',
+      'title' => 'Offentliggørelse med skjult svarfrist',
       'status' => TRUE,
       'field_decision' => 'vedtaget',
       'field_teaser' => 'Test teaser',
@@ -127,11 +127,11 @@ BODY,
     ]);
 
     $node->save();
-    $this->addReference('node:decision:Afgørelse med skjult svarfrist', $node);
+    $this->addReference('node:decision:Offentliggørelse med skjult svarfrist', $node);
 
     $node = Node::create([
       'type' => 'decision',
-      'title' => 'Afgørelse uden svarfrist',
+      'title' => 'Offentliggørelse uden svarfrist',
       'status' => TRUE,
       'field_decision' => 'vedtaget',
       'field_teaser' => 'Test teaser',
@@ -153,11 +153,11 @@ BODY,
     ]);
 
     $node->save();
-    $this->addReference('node:decision:Afgørelse uden svarfrist', $node);
+    $this->addReference('node:decision:Offentliggørelse uden svarfrist', $node);
 
     $node = Node::create([
       'type' => 'decision',
-      'title' => 'Afgørelse med udløbet svarfrist',
+      'title' => 'Offentliggørelse med udløbet svarfrist',
       'status' => TRUE,
       'field_decision' => 'vedtaget',
       'field_teaser' => 'Test teaser',
@@ -180,11 +180,11 @@ BODY,
     ]);
 
     $node->save();
-    $this->addReference('node:decision:Afgørelse med udløbet svarfrist', $node);
+    $this->addReference('node:decision:Offentliggørelse med udløbet svarfrist', $node);
 
     $node = Node::create([
       'type' => 'decision',
-      'title' => 'Afgørelse med udløbet skjult svarfrist',
+      'title' => 'Offentliggørelse med udløbet skjult svarfrist',
       'status' => TRUE,
       'field_decision' => 'afvist',
       'field_teaser' => 'Test teaser',
@@ -207,11 +207,11 @@ BODY,
     ]);
 
     $node->save();
-    $this->addReference('node:decision:Afgørelse med udløbet skjult svarfrist', $node);
+    $this->addReference('node:decision:Offentliggørelse med udløbet skjult svarfrist', $node);
 
     $node = Node::create([
       'type' => 'decision',
-      'title' => 'Afgørelse uden svarfrist og skjult synlighed',
+      'title' => 'Offentliggørelse uden svarfrist og skjult synlighed',
       'status' => TRUE,
       'field_decision' => 'vedtaget',
       'field_teaser' => 'Test teaser',
@@ -233,7 +233,7 @@ BODY,
     ]);
 
     $node->save();
-    $this->addReference('node:decision:Afgørelse uden svarfrist og skjult synlighed', $node);
+    $this->addReference('node:decision:Offentliggørelse uden svarfrist og skjult synlighed', $node);
   }
 
   /**

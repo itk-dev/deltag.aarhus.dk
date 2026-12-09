@@ -6,11 +6,90 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.18.6] - 2026-12-09
+
+* Webforms security update.
+
+## [4.18.5] - 2026-12-07
+
+* [PR-707](https://github.com/itk-dev/deltag.aarhus.dk/pull/707)
+  Updated pretix API client
+* [PR-701](https://github.com/itk-dev/deltag.aarhus.dk/pull/701)
+  * Added Advanced Queue Add-ons module
+  * Updated project template
+  * Added missing config for log_stdout
+* [PR-703](https://github.com/itk-dev/deltag.aarhus.dk/pull/703)
+  * Added survey-xact to the accepted iframe domains
+* [PR-694](https://github.com/itk-dev/deltag.aarhus.dk/pull/694)
+  * Added CPR lookup audit logging
+  * Changed afgørelse to offentliggørelse
+* [PR-702](https://github.com/itk-dev/deltag.aarhus.dk/pull/702)
+  * Added additional view page for heyloyalty with array
+* [PR-694](https://github.com/itk-dev/deltag.aarhus.dk/pull/694)
+  * Added CPR lookup audit logging
+
+## [4.18.4] - 2026-11-30
+
+* Updated Drupal core to 11.4.14 (security update).
+* Updated the packages with security advisories: symfony/* (v7.4.24, v7.4.25 and
+  v8.1.12), twig/twig v3.31.1 and league/csv 9.30.0.
+* Updated the itkdev-docker templates. nginx blocks the Drupal maintenance scripts
+  and sends only valid CSS and JS aggregate names to PHP.
+* [PR-703](https://github.com/itk-dev/deltag.aarhus.dk/pull/703)
+  * Changed afgørelse to offentliggørelse
+* [PR-702](https://github.com/itk-dev/deltag.aarhus.dk/pull/702)
+  * Added additional view page for heyloyalty with array
+* [PR-704](https://github.com/itk-dev/deltag.aarhus.dk/pull/704)
+  * Added survey-xact to the accepted iframe domains
+* [PR-694](https://github.com/itk-dev/deltag.aarhus.dk/pull/694)
+  * Added CPR lookup audit logging
+
+## [4.18.3] - 2026-11-19
+
+* [PR-700](https://github.com/itk-dev/deltag.aarhus.dk/pull/700)
+  * Modified service dependency
+* [PR-697](https://github.com/itk-dev/deltag.aarhus.dk/pull/697)
+  * Applied Drupal core security updates
+  * Updated [drupal/webprofiler](https://www.drupal.org/project/webprofiler) and [drupal/scheduler](https://www.drupal.org/project/scheduler)
+  * Ignored some abandoned packages during composer audit
+
+## [4.18.2] - 2026-11-18
+
+* [PR-698](https://github.com/itk-dev/deltag.aarhus.dk/pull/698)
+  * Security update drupal/core 11.4.11 => 11.4.13 ([PSA-2026-11-16](https://www.drupal.org/psa-2026-11-16),
+    SA-CORE-2026-017, SA-CORE-2026-018)
+  * Updated masterminds/html5 and symfony/* packages that drupal/core-recommended 11.4.13 requires
+  * Security update drupal/scheduler 2.3.0 => 2.3.1 (SA-CONTRIB-2026-306) and
+    drupal/file_resup 2.0.5 => 2.0.6 (SA-CONTRIB-2026-338)
+  * Security update phpseclib/phpseclib 3.0.57 => 3.0.58 and symfony/http-client v7.2.0 => v7.4.23
+  * Updated itk-dev/azure-ad-delta-sync-drupal 2.0.1 => 2.0.2 to allow symfony/http-client 7.4
+  * Ignored the abandoned oomphinc/composer-installers-extender in composer audit.
+    It runs only during composer install and has no known security advisories.
+
+## [4.18.1] - 2026-11-09
+
+* [PR-695](https://github.com/itk-dev/deltag.aarhus.dk/pull/695)
+  * Updated translations extractor and translations
+  * Updated npm package (security)
+  * Updated config
+  * Replaced use of deprecated functions
+* [PR-692](https://github.com/itk-dev/deltag.aarhus.dk/pull/692/)
+  * Updated core and contrib modules
 * [PR-682](https://github.com/itk-dev/deltag.aarhus.dk/pull/682)
   * Added itk_iframe_field module
   * Added full screen link to iframe fields
 * [PR-688](https://github.com/itk-dev/deltag.aarhus.dk/pull/688)
   * Added dialogue report (HTML and PDF via Gotenberg)
+* [PR-690](https://github.com/itk-dev/deltag.aarhus.dk/pull/690)
+  * Added map images of proposal locations to the dialogue report
+  * Added proposal images to the dialogue report
+* [PR-677](https://github.com/itk-dev/deltag.aarhus.dk/pull/677)
+  * Added anonymization to citizen proposal
+
+## [4.17.9] - 2026-10-26
+
+* [PR-693](https://github.com/itk-dev/deltag.aarhus.dk/pull/693)
+  * Updated docker compose setup to use maintained nginx/nginx-unprivileged image
 
 ## [4.17.8] - 2026-10-14
 
@@ -862,7 +941,11 @@ Updated drupal core 8.6.16
 
 Initial release
 
-[Unreleased]: https://github.com/itk-dev/hoeringsportal/compare/4.17.7...HEAD
+[Unreleased]: https://github.com/itk-dev/hoeringsportal/compare/4.18.6...HEAD
+[4.18.6]: https://github.com/itk-dev/hoeringsportal/compare/4.18.5...4.18.6
+[4.18.5]: https://github.com/itk-dev/hoeringsportal/compare/4.18.4...4.18.5
+[4.18.4]: https://github.com/itk-dev/hoeringsportal/compare/4.18.3...4.18.4
+[4.17.9]: https://github.com/itk-dev/hoeringsportal/compare/4.17.8...4.17.9
 [4.17.7]: https://github.com/itk-dev/hoeringsportal/compare/4.17.5...4.17.7
 [4.17.5]: https://github.com/itk-dev/hoeringsportal/compare/4.17.4...4.17.5
 [4.17.4]: https://github.com/itk-dev/hoeringsportal/compare/4.17.3...4.17.4

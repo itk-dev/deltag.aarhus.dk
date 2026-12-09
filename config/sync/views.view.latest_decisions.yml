@@ -10,9 +10,9 @@ dependencies:
     - node
     - user
 id: latest_decisions
-label: 'Seneste afgørelser'
+label: 'Seneste offentliggørelser'
 module: views
-description: 'En liste af seneste afgørelser'
+description: 'En liste af seneste offentliggørelser'
 tag: ''
 base_table: node_field_data
 base_field: nid

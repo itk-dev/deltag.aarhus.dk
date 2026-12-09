@@ -53,6 +53,9 @@ msgstr "Tilføj ny kommentar"
 msgid "Address"
 msgstr "Adresse"
 
+msgid "Anonymized"
+msgstr "Anonymiseret"
+
 msgid "Answer #@number by @name"
 msgstr "Bidrag #@number af @name"
 
@@ -72,8 +75,8 @@ msgid ""
 "At a council meeting @date a decision regarding this hearing was made: "
 "<strong>@decision</strong>"
 msgstr ""
-"Til et byrådsmøde @date blev der truffet en afgørelse vedrørende "
-"denne høring: <strong>@decision</strong>"
+"Fra byrådsmødet @date er der en offentliggørelse vedrørende denne "
+"høring: <strong>@decision</strong>"
 
 msgid "Attachments"
 msgstr "Vedhæftninger"
@@ -150,10 +153,10 @@ msgid "Debate"
 msgstr "Debat"
 
 msgid "Decision"
-msgstr "Afgørelse"
+msgstr "Offentliggørelse"
 
 msgid "Decision date"
-msgstr "Afgørelsesdato"
+msgstr "Offentliggørelsesdato"
 
 msgid "Decision date passed"
 msgstr "Klagefrist overskredet"
@@ -460,7 +463,7 @@ msgid "Read more"
 msgstr "Læs mere"
 
 msgid "Read the entire decision"
-msgstr "Læs hele afgørelsen"
+msgstr "Læs hele offentliggørelsen"
 
 msgid "Reddit"
 msgstr "Reddit"
@@ -562,7 +565,7 @@ msgid "The proposal list is empty"
 msgstr "Forslagslisten er tom"
 
 msgid "This decision relates to these activities"
-msgstr "Denne afgørelse relaterer sig til disse aktiviteter"
+msgstr "Denne offentliggørelse relaterer sig til disse aktiviteter"
 
 msgid "This dialogue is open for proposals!"
 msgstr "Denne dialog er åben for forslag!"
