@@ -6,6 +6,11 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.18.7] - 2026-12-10
+
+* [PR-710](https://github.com/itk-dev/deltag.aarhus.dk/pull/710)
+  * Added analyse.aarhuskommune.dk
+
 ## [4.18.6] - 2026-12-09
 
 * Webforms security update.
