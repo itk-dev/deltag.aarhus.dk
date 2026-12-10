@@ -9,7 +9,7 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 ## [4.18.7] - 2026-12-10
 
 * [PR-709](https://github.com/itk-dev/deltag.aarhus.dk/pull/709)
-  * Added analyse.aarhuskommune.dk
+  * Added analyse.aarhuskommune.dk to allowed iframe domains
 
 ## [4.18.6] - 2026-12-09
 
