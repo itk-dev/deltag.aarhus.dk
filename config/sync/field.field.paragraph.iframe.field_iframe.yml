@@ -31,4 +31,5 @@ settings:
   allowed_domains: |-
     eu.opencitiesplanner.bentley.com
     www.survey-xact.dk
+    analyse.aarhuskommune.dk
 field_type: itk_iframe
