@@ -6,6 +6,11 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.18.8] - 2026-12-17
+
+* [PR-710](https://github.com/itk-dev/deltag.aarhus.dk/pull/710)
+  * Added iframe paragraph to courses and public meetings
+
 ## [4.18.7] - 2026-12-10
 
 * [PR-709](https://github.com/itk-dev/deltag.aarhus.dk/pull/709)

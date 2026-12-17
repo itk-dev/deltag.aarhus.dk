@@ -7,6 +7,7 @@ dependencies:
     - node.type.course
     - paragraphs.paragraphs_type.accordion
     - paragraphs.paragraphs_type.content_block
+    - paragraphs.paragraphs_type.iframe
     - paragraphs.paragraphs_type.image
     - paragraphs.paragraphs_type.info_box
     - paragraphs.paragraphs_type.introduction
@@ -38,6 +39,7 @@ settings:
       introduction: introduction
       teaser_row: teaser_row
       accordion: accordion
+      iframe: iframe
       video: video
     negate: 0
     target_bundles_drag_drop:
@@ -62,6 +64,9 @@ settings:
       files:
         weight: 13
         enabled: false
+      iframe:
+        weight: 27
+        enabled: true
       image:
         weight: -22
         enabled: true
@@ -89,6 +94,9 @@ settings:
       text_aside_blocks_2_column:
         weight: -19
         enabled: true
+      timeline_note:
+        weight: 37
+        enabled: false
       video:
         weight: 32
         enabled: true

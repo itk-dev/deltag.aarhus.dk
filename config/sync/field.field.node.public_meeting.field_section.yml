@@ -7,6 +7,7 @@ dependencies:
     - node.type.public_meeting
     - paragraphs.paragraphs_type.accordion
     - paragraphs.paragraphs_type.content_block
+    - paragraphs.paragraphs_type.iframe
     - paragraphs.paragraphs_type.info_box
     - paragraphs.paragraphs_type.text
     - paragraphs.paragraphs_type.text_aside_blocks_2_column
@@ -31,6 +32,7 @@ settings:
       info_box: info_box
       text: text
       accordion: accordion
+      iframe: iframe
       text_aside_blocks_2_column: text_aside_blocks_2_column
       video: video
     negate: 0
@@ -56,6 +58,9 @@ settings:
       files:
         weight: 22
         enabled: false
+      iframe:
+        weight: 27
+        enabled: true
       image:
         weight: 11
         enabled: false
@@ -83,6 +88,9 @@ settings:
       text_aside_blocks_2_column:
         weight: 31
         enabled: true
+      timeline_note:
+        weight: 37
+        enabled: false
       video:
         weight: 34
         enabled: true
