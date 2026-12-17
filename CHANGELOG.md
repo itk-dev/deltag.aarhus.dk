@@ -6,6 +6,12 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.18.7] - 2026-12-17
+
+* [PR-708](https://github.com/itk-dev/deltag.aarhus.dk/pull/708)
+  * Added analyse.aarhuskommune.dk to allowed iframe domains
+  * Added iframe paragraph to courses and public meetings
+
 ## [4.18.6] - 2026-12-09
 
 * Webforms security update.
