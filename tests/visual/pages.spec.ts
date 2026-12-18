@@ -9,12 +9,16 @@ for (const { user, password, pages } of users) {
     if (password) {
       test.use({ storageState: sessionFile(user) });
 
-      // Without a saved orientation, Drupal's toolbar opens its first tray by
-      // default, and on narrow screens whether it does depends on timing
-      // (core/modules/toolbar/js/toolbar.js). A saved orientation tells it the
-      // user has used the toolbar, so the tray stays closed.
+      // Keep Drupal's toolbar tray closed on every page
+      // (core/modules/toolbar/js/toolbar.js), before the page's scripts run:
+      // - Forget the open tab the saved session may hold: the toolbar can
+      //   write it while auth.setup.ts saves the session.
+      // - Without a saved orientation, the toolbar opens its first tray by
+      //   default, and on narrow screens whether it does depends on timing.
+      //   A saved orientation tells it the user has used the toolbar.
       test.beforeEach(async ({ page }) => {
         await page.addInitScript(() => {
+          localStorage.removeItem('Drupal.toolbar.activeTabID');
           sessionStorage.setItem('Drupal.toolbar.toolbarState', JSON.stringify({ orientation: 'horizontal' }));
         });
       });
@@ -29,6 +33,23 @@ for (const { user, password, pages } of users) {
           expect(response?.status(), `${path} answered ${response?.status()}`).toBe(status);
         } else {
           expect(response?.ok(), `${path} answered ${response?.status()}`).toBeTruthy();
+        }
+
+        // Drupal makes image style derivatives on their first request, and
+        // parallel requests for one can get an error, which shows as a broken
+        // image. Reload until every image has loaded (the derivative exists
+        // by then), or give up after a few tries.
+        for (let attempt = 1; ; attempt++) {
+          await page.waitForFunction(() =>
+            Array.from(document.images).every((image) => image.complete || image.loading === 'lazy'),
+          );
+          const broken = await page.evaluate(
+            () => Array.from(document.images).filter((image) => image.currentSrc && image.complete && image.naturalWidth === 0).length,
+          );
+          if (broken === 0 || attempt === 3) {
+            break;
+          }
+          await page.reload();
         }
 
         // E.g. open a menu before the screenshot.
