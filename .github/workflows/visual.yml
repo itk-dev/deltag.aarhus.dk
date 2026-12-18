@@ -18,11 +18,6 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
-      # The project's compose setup expects the network that Traefik
-      # provides locally.
-      - name: Create the frontend network
-        run: docker network create frontend
-
       - name: Install site
         run: |
           docker network create frontend
