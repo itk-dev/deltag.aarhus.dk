@@ -115,7 +115,6 @@ export const users: VisualUser[] = [
         // The month on each timeline card.
         mask: ['.project-timeline-card__date-wrapper'],
       },
-      // "with" is one of pathauto's ignored words.
       { name: 'project-all-sections', path: '/project/project-all-content-sections' },
       { name: 'login', path: '/user/login' },
     ],
