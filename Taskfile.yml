@@ -4,6 +4,7 @@ version: '3'
 dotenv: ['.env.local', '.env']
 
 includes:
+  visual: tests/visual/Taskfile.yml
   translations:
     taskfile: ./task/Taskfile.translations.yml
     vars:
@@ -319,11 +320,24 @@ tasks:
       - task compose -- pull
 
   fixtures:load:
+    desc: 'Load fixtures. Use `task fixtures:load -- --no-pretix` to load them without pretix (and the public meetings with pretix signup).'
     prompt: 'This will reset your content. Continue?'
+    vars:
+      NO_PRETIX: '{{if contains "--no-pretix" .CLI_ARGS}}true{{end}}'
+      PRETIX_FIXTURES_MODULE: hoeringsportal_public_meeting_pretix_fixtures
     cmds:
-      # We need the pretix service to load public meeting fixtures (cf. https://docs.docker.com/compose/how-tos/environment-variables/envvars/#compose_profiles)
-      - COMPOSE_PROFILES=pretix COMPOSE_UP_WAIT=true task compose-up
-      - task drush -- --yes pm:enable hoeringsportal_base_fixtures $(find web/modules/custom -type f -name 'hoeringsportal_*_fixtures.info.yml' -exec basename -s .info.yml {} \;)
+      # We need the pretix service to load the public meetings with pretix signup (cf. https://docs.docker.com/compose/how-tos/environment-variables/envvars/#compose_profiles)
+      - '{{if not .NO_PRETIX}}COMPOSE_PROFILES=pretix {{end}}COMPOSE_UP_WAIT=true task compose-up'
+      # Without pretix, leave out its fixtures module (and uninstall it if an earlier run left it enabled).
+      - |
+        modules=$(find web/modules/custom -type f -name 'hoeringsportal_*_fixtures.info.yml' -exec basename -s .info.yml {} \;)
+        {{if .NO_PRETIX}}
+        modules=$(echo "$modules" | grep -vx '{{.PRETIX_FIXTURES_MODULE}}')
+        if task drush -- pm:list --status=enabled --field=name | grep -qx '{{.PRETIX_FIXTURES_MODULE}}'; then
+          task drush -- --yes pm:uninstall {{.PRETIX_FIXTURES_MODULE}}
+        fi
+        {{end}}
+        task drush -- --yes pm:enable hoeringsportal_base_fixtures $modules
       - task drush -- sql:query "TRUNCATE hoeringsportal_anonymous_edit_content"
       - task drush -- sql:query "TRUNCATE hoeringsportal_anonymous_edit_owners"
       - task drush -- --yes content-fixtures:load

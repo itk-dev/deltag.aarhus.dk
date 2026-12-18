@@ -1,0 +1,8 @@
+{
+  "name": "visual-tests",
+  "private": true,
+  "description": "Screenshots of the site, compared with the committed ones. See https://github.com/itk-dev/visual-regression/tree/main/project-example",
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
