@@ -39,6 +39,13 @@ jobs:
           # Install the site
           docker compose exec phpfpm vendor/bin/drush site:install --existing-config --yes
 
+          # The rest of what task site-install does: without the Danish
+          # translations and the theme's built CSS and JavaScript (not in git),
+          # the site looks nothing like the screenshots.
+          task translations:import
+          task drush -- --yes cache:rebuild
+          task assets-build
+
       - name: Load fixtures
         # --yes: Task refuses the task's prompt without a terminal.
         run: task --yes fixtures:load -- --no-pretix
