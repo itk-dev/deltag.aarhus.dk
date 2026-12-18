@@ -9,6 +9,7 @@ use Drupal\hoeringsportal_citizen_proposal_fixtures\Fixture\CitizenProposalLandi
 use Drupal\hoeringsportal_dialogue_fixtures\Fixture\DialogueLandingPageFixture;
 use Drupal\hoeringsportal_hearing_fixtures\Fixture\HearingLandingPageFixture;
 use Drupal\hoeringsportal_project_fixtures\Fixture\ProjectLandingPageFixture;
+use Drupal\hoeringsportal_project_fixtures\Fixture\PublicMeetingLandingPageFixture;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
 
 /**
@@ -66,7 +67,8 @@ class MenuItemFixture extends AbstractFixture implements DependentFixtureInterfa
       CitizenProposalLandingPageFixture::class,
       ProjectLandingPageFixture::class,
       DialogueLandingPageFixture::class,
-      PublicMeetingFixture::class,
+      // Creates node:landing_page:Public meetings.
+      PublicMeetingLandingPageFixture::class,
     ];
   }
 

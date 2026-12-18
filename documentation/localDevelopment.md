@@ -130,6 +130,14 @@ Add all fixtures
 task fixtures:load
 ```
 
+This starts pretix and creates events in it for the public meetings with pretix
+signup. To load the fixtures without pretix, and without those public meetings,
+run
+
+```sh
+task fixtures:load -- --no-pretix
+```
+
 ### Coding standards and code analysis
 
 All code must follow the [Drupal coding standards](https://www.drupal.org/docs/develop/standards).
