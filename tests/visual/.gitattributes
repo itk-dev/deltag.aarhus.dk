@@ -1,0 +1,3 @@
+# Collapses the screenshots in GitHub's PR diffs; they can still be opened
+# from the file list.
+snapshots/** linguist-generated=true

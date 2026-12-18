@@ -4,6 +4,7 @@ version: '3'
 dotenv: ['.env.local', '.env']
 
 includes:
+  visual: tests/visual/Taskfile.yml
   translations:
     taskfile: ./task/Taskfile.translations.yml
     vars:

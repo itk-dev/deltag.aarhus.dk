@@ -1,0 +1,54 @@
+# Fails when the site no longer matches the committed screenshots in
+# tests/visual/snapshots/. See
+# https://github.com/itk-dev/visual-regression/tree/main/project-example
+name: Visual regression
+
+on:
+  pull_request:
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v7
+
+      - name: Install Task
+        uses: arduino/setup-task@v3.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # The project's compose setup expects the network that Traefik
+      # provides locally.
+      - name: Create the frontend network
+        run: docker network create frontend
+
+      - name: Install site
+        run: |
+          docker network create frontend
+          docker compose pull
+          docker compose --profile pretix up --detach
+
+          # Important: Use --no-interaction to make https://getcomposer.org/doc/06-config.md#discard-changes have effect.
+          docker compose exec phpfpm composer install --no-interaction
+
+          # Install the site
+          docker compose exec phpfpm vendor/bin/drush site:install --existing-config --yes
+
+      - name: Load fixtures
+        run: |
+          docker compose exec phpfpm vendor/bin/drush --yes pm:enable hoeringsportal_base_fixtures $(find web/modules/custom -type f -name 'hoeringsportal_*_fixtures.info.yml' -exec basename -s .info.yml {} \;)
+          docker compose exec phpfpm vendor/bin/drush --yes content-fixtures:load
+          docker compose exec phpfpm vendor/bin/drush --yes pm:uninstall content_fixtures
+
+      - name: Compare the site with the screenshots
+        run: task visual:test
+
+      # Old, new and diff images of every screenshot that differs.
+      - name: Upload the report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: tests/visual/playwright-report/
+          retention-days: 14
