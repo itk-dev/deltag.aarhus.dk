@@ -6,12 +6,21 @@ name: Visual regression
 on:
   pull_request:
 
+env:
+  # Run phpfpm as the runner, who owns the checkout, so composer can create
+  # vendor/ (cf. site.yaml).
+  COMPOSE_USER: runner
+
 jobs:
   visual:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the project
         uses: actions/checkout@v7
+
+      # The same for Playwright, which writes node_modules/ and the report.
+      - name: Run Playwright as the runner
+        run: echo "PLAYWRIGHT_USER=$(id -u):$(id -g)" >> "$GITHUB_ENV"
 
       - name: Install Task
         uses: arduino/setup-task@v3.0.0
