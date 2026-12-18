@@ -59,7 +59,7 @@ services:
     # So the screenshots written to the project are yours. Numeric: the
     # Playwright image has no "deploy" user (uid 1000 is "ubuntu" there). CI
     # sets PLAYWRIGHT_USER to the runner's uid, which owns the checkout there.
-    user: '${PLAYWRIGHT_USER:-1000:1000}'
+    user: "${PLAYWRIGHT_USER:-1000:1000}"
     working_dir: /project/tests/visual
     environment:
       BASE_URL: http://nginx:8080

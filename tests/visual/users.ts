@@ -95,6 +95,9 @@ export const users: VisualUser[] = [
           '.header-notification .container > div',
           // Startdato and Svarfrist in the sidebar.
           '.group-right time',
+          // The hearing id is "H" and the node id, which depends on how much
+          // content the database has had (e.g. how often fixtures were loaded).
+          '.group-right h4:text-is("Hørings-id") + p',
           // The hearing reply's date.
           '.hearing-ticket .card-footer',
           // "Andre igangværende høringer": the view sorts only by deadline, and
@@ -148,11 +151,19 @@ export const users: VisualUser[] = [
     pages: [
       // The "Oprettelsesdato" column.
       { name: 'dialogue-proposals', path: '/admin/content/dialogue-proposal', mask: ['td.views-field-created'] },
-      // The "Opdateret" column.
       {
         name: 'dialogue-proposal-replies',
         path: '/admin/content/dialogue-proposal/replies',
-        mask: ['td.views-field-changed'],
+        // The list sorts by "Opdateret", and the fixtures create every reply
+        // in the same second, so which replies show, in which order, varies.
+        mask: ['table'],
+        // The varying replies also vary the table's size (text wrapping,
+        // column widths), which a mask can't hide: fix the size first.
+        prepare: async (page) => {
+          await page.addStyleTag({
+            content: 'table { display: block; width: 100%; height: 2000px; overflow: hidden; }',
+          });
+        },
       },
     ],
   },
