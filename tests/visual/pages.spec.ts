@@ -35,6 +35,12 @@ for (const { user, password, pages } of users) {
           expect(response?.ok(), `${path} answered ${response?.status()}`).toBeTruthy();
         }
 
+        // Load the page twice. Drupal finds a JavaScript file's translatable
+        // strings the first time a page uses the file, and only adds them to
+        // its JavaScript translations on the next request; on a fresh site
+        // (e.g. in CI) the first view shows e.g. "Show all columns" in English.
+        await page.reload();
+
         // Drupal makes image style derivatives on their first request, and
         // parallel requests for one can get an error, which shows as a broken
         // image. Reload until every image has loaded (the derivative exists

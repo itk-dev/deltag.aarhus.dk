@@ -153,17 +153,12 @@ export const users: VisualUser[] = [
       { name: 'dialogue-proposals', path: '/admin/content/dialogue-proposal', mask: ['td.views-field-created'] },
       {
         name: 'dialogue-proposal-replies',
-        path: '/admin/content/dialogue-proposal/replies',
         // The list sorts by "Opdateret", and the fixtures create every reply
-        // in the same second, so which replies show, in which order, varies.
-        mask: ['table'],
-        // The varying replies also vary the table's size (text wrapping,
-        // column widths), which a mask can't hide: fix the size first.
-        prepare: async (page) => {
-          await page.addStyleTag({
-            content: 'table { display: block; width: 100%; height: 2000px; overflow: hidden; }',
-          });
-        },
+        // in the same second, so unfiltered, which replies show, in which
+        // order, varies. The "Kommentar" filter narrows it to one reply.
+        path: '/admin/content/dialogue-proposal/replies?author_name=Kommentar%208%20til%20forslag%20161',
+        // The "Opdateret" column.
+        mask: ['td.views-field-changed'],
       },
     ],
   },
