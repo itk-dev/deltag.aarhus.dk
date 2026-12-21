@@ -317,28 +317,25 @@ h2 {
   border-radius: 0.5rem;
 }
 
-/* A count next to its heading: agree votes by the input's title, comments
-   by the comments' heading. */
+/* A count right below its heading: agree votes below the input's title,
+   comments below the comments' heading. */
 .heading-with-count {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 .heading-with-count h3,
 .heading-with-count h4 {
-  margin-right: auto;
-}
-
-.heading-count {
-  color: var(--muted);
-  font-size: 0.95em;
-  white-space: nowrap;
+  margin-bottom: 0.25rem;
 }
 
 .heading-with-count h4 {
   margin-top: 2rem;
+}
+
+.heading-count {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95em;
 }
 
 .comment-list {
