@@ -8,6 +8,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [4.18.9] -
 
+* [PR-714](https://github.com/itk-dev/deltag.aarhus.dk/pull/714)
+  * Fixed the theme's npm audit
 * [PR-713](https://github.com/itk-dev/deltag.aarhus.dk/pull/713)
   * Dialogue report: categories and the input in them are sorted by interactions (input, agree votes and comments),
     most first
