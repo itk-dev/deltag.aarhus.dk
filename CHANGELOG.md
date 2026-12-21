@@ -8,6 +8,14 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [4.18.9] -
 
+* [PR-711](https://github.com/itk-dev/deltag.aarhus.dk/pull/711)
+  * Project timeline: placement at the top or the bottom of the project page
+  * Project timeline: upcoming items at the top of the vertical timeline
+  * Project timeline: editable title for the "today" item (at most 50 characters)
+  * Project timeline: opens horizontally on desktop when it has 8 or more items
+  * Project timeline: shows an item's card when hovering its dot in the vertical timeline's navigation
+  * Project timeline: legend colors match the timeline
+  * Visual regression tests: dates get fixed texts where their width changes the layout
 * [PR-710](https://github.com/itk-dev/deltag.aarhus.dk/pull/710)
   * Added visual regression testing
   * Added `task fixtures:load -- --no-pretix` to load fixtures without pretix: the public meetings with pretix signup

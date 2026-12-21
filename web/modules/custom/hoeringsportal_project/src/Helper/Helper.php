@@ -188,16 +188,18 @@ class Helper {
    *
    * @param \Drupal\Core\Datetime\DrupalDateTime $now
    *   The current date and time.
+   * @param string|null $title
+   *   The item's title; defaults to "Project status".
    *
    * @return array
    *   The timeline item array.
    */
-  public function addNowAsTimelineItem(DrupalDateTime $now): array {
+  public function addNowAsTimelineItem(DrupalDateTime $now, ?string $title = NULL): array {
     return [
       'id' => 'today',
       'date' => $now->format('Y-m-d'),
       'month' => $now->format('d-m-Y'),
-      'title' => $this->t('Project status'),
+      'title' => $title ?: $this->t('Project status'),
       'subtitle' => NULL,
       'description' => NULL,
       'status' => self::STATUS_CURRENT,

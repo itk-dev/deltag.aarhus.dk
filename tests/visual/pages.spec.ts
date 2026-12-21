@@ -24,7 +24,7 @@ for (const { user, password, pages } of users) {
       });
     }
 
-    for (const { name, path, selector, mask = [], status, prepare } of pages) {
+    for (const { name, path, selector, mask = [], fixedText = {}, status, prepare } of pages) {
       test(name, async ({ page }) => {
         // A page that doesn't answer as expected fails the test, so an error
         // page is never taken as the screenshot.
@@ -52,6 +52,15 @@ for (const { user, password, pages } of users) {
           await page.reload();
         }
 
+        // Fixed texts, so e.g. dates don't change sizes between runs.
+        for (const [fixedSelector, text] of Object.entries(fixedText)) {
+          await page.locator(fixedSelector).evaluateAll((elements, text) => {
+            for (const element of elements) {
+              element.textContent = text;
+            }
+          }, text);
+        }
+
         // E.g. open a menu before the screenshot.
         await prepare?.(page);
 
@@ -60,7 +69,7 @@ for (const { user, password, pages } of users) {
 
         // [user--]name.png; the config adds --desktop or --mobile.
         const file = user === 'anonymous' ? `${name}.png` : `${user}--${name}.png`;
-        const options = { mask: mask.map((s) => page.locator(s)) };
+        const options = { mask: [...mask, ...Object.keys(fixedText)].map((s) => page.locator(s)) };
 
         // toHaveScreenshot waits until two screenshots in a row match, then
         // compares with the one in snapshots/.

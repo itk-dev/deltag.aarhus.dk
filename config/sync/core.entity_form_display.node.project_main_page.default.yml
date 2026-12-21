@@ -13,6 +13,8 @@ dependencies:
     - field.field.node.project_main_page.field_short_description
     - field.field.node.project_main_page.field_show_timeline
     - field.field.node.project_main_page.field_timeline
+    - field.field.node.project_main_page.field_timeline_location
+    - field.field.node.project_main_page.field_timeline_status_text
     - field.field.node.project_main_page.field_type
     - node.type.project_main_page
   module:
@@ -48,6 +50,8 @@ third_party_settings:
     group_timeline:
       children:
         - field_show_timeline
+        - field_timeline_location
+        - field_timeline_status_text
         - field_timeline
       label: Tidslinje
       region: content
@@ -153,14 +157,14 @@ content:
         maxlength_js_enforce: false
   field_show_timeline:
     type: boolean_checkbox
-    weight: 9
+    weight: 13
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
   field_timeline:
     type: paragraphs
-    weight: 10
+    weight: 16
     region: content
     settings:
       title: Paragraph
@@ -177,6 +181,20 @@ content:
         collapse_edit_all: collapse_edit_all
         convert: '0'
         duplicate: duplicate
+    third_party_settings: {  }
+  field_timeline_location:
+    type: options_buttons
+    weight: 14
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_timeline_status_text:
+    type: string_textfield
+    weight: 15
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_type:
     type: options_buttons

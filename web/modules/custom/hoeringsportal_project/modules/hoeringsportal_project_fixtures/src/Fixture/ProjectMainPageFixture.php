@@ -134,7 +134,11 @@ BODY,
       ->set('field_area', [
         $this->getReference('area:Hele kommunen'),
       ])
-      ->set('field_show_timeline', TRUE);
+      ->set('field_show_timeline', TRUE)
+      // Not the default ("bottom").
+      ->set('field_timeline_location', 'top')
+      // The title of the timeline's "today" item (at most 50 characters).
+      ->set('field_timeline_status_text', 'Byggeriet er i gang');
 
     // Add timeline note paragraphs.
     $notes = [

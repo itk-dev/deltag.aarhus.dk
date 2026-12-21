@@ -1,0 +1,23 @@
+uuid: 68a2be81-e59b-4064-bf72-2a019c3c7a7b
+langcode: da
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_timeline_location
+    - node.type.project_main_page
+  module:
+    - options
+id: node.project_main_page.field_timeline_location
+field_name: field_timeline_location
+entity_type: node
+bundle: project_main_page
+label: Lokation
+description: 'Tidslinjens placering på siden.'
+required: true
+translatable: false
+default_value:
+  -
+    value: bottom
+default_value_callback: ''
+settings: {  }
+field_type: list_string
