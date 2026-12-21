@@ -8,9 +8,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [4.18.9] -
 
-* npm audit (PR to be opened; replace with its link)
-  * Fixed the theme's npm audit: updated cross-spawn, semver and terser, and css-what (through an override) to versions
-    without known vulnerabilities
+* [PR-714](https://github.com/itk-dev/deltag.aarhus.dk/pull/714)
+  * Fixed the theme's npm audit
 * [PR-713](https://github.com/itk-dev/deltag.aarhus.dk/pull/713)
   * Dialogue report: categories and the input in them are sorted by interactions (input, agree votes and comments),
     most first
