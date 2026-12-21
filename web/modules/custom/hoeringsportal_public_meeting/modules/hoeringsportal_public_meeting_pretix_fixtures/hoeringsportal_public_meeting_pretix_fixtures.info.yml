@@ -1,0 +1,9 @@
+name: Hoeringsportal public meeting pretix fixtures
+type: module
+description: "Provides public meetings with pretix signup. Needs a running pretix (task fixtures:load -- --no-pretix leaves them out)."
+core_version_requirement: ^10 || ^11
+package: ITK
+dependencies:
+  - content_fixtures:content_fixtures
+  - hoeringsportal_base_fixtures:hoeringsportal_base_fixtures
+  - itk_pretix:itk_pretix

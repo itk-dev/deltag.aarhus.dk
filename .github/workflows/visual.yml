@@ -1,0 +1,78 @@
+# Fails when the site no longer matches the committed screenshots in
+# tests/visual/snapshots/. See
+# https://github.com/itk-dev/visual-regression/tree/main/project-example
+name: Visual regression
+
+on:
+  pull_request:
+
+env:
+  # Run phpfpm as the runner, who owns the checkout, so composer can create
+  # vendor/ (cf. site.yaml).
+  COMPOSE_USER: runner
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v7
+
+      # The same for Playwright, which writes node_modules/ and the report.
+      - name: Run Playwright as the runner
+        run: echo "PLAYWRIGHT_USER=$(id -u):$(id -g)" >> "$GITHUB_ENV"
+
+      - name: Install Task
+        uses: arduino/setup-task@v3.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install site
+        run: |
+          docker network create frontend
+          docker compose pull
+          docker compose up --detach
+
+          # Important: Use --no-interaction to make https://getcomposer.org/doc/06-config.md#discard-changes have effect.
+          docker compose exec phpfpm composer install --no-interaction
+
+          # Local settings, like a developer's settings.local.php.
+          cat > web/sites/default/settings.local.php <<'EOF'
+          <?php
+
+          // Mock data instead of a Deskpro API, which the hearing form calls
+          // (cf. DeskproService::isTestMode()).
+          $settings['hoeringsportal_deskpro']['test_mode'] = TRUE;
+          EOF
+
+          # Install the site
+          docker compose exec phpfpm vendor/bin/drush site:install --existing-config --yes
+
+          # The rest of what task site-install does: without the Danish
+          # translations and the theme's built CSS and JavaScript (not in git),
+          # the site looks nothing like the screenshots.
+          task translations:import
+          task drush -- --yes cache:rebuild
+          task assets-build
+
+      - name: Load fixtures
+        # --yes: Task refuses the task's prompt without a terminal.
+        run: task --yes fixtures:load -- --no-pretix
+
+      # A fresh site's first page views cache JavaScript without all its translations (e.g. "Show all columns"), so visit every page once and clear the caches.
+      - name: Warm up the site
+        run: |
+          task visual:test -- --reporter=dot --ignore-snapshots || true
+          task drush -- cache:rebuild
+
+      - name: Compare the site with the screenshots
+        run: task visual:test
+
+      # Old, new and diff images of every screenshot that differs.
+      - name: Upload the report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: tests/visual/playwright-report/
+          retention-days: 14

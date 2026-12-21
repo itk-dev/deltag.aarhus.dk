@@ -36,7 +36,6 @@ drush/sites/self.site.yml
 /.env.*.local
 private-files
 /.editorconfig
-/.gitattributes
 
 # Ignore twig cs fixer cache file
 .twig-cs-fixer.cache

@@ -83,6 +83,10 @@ class DialogueLargeFixture extends AbstractFixture implements FixtureGroupInterf
       'field_type' => [$this->getReference('type:Klima')],
       'field_dialogue_proposal_category' => $categories,
       'field_dialogue_proposal_config' => [['value' => 'public_proposals']],
+      // Older than the dialogues in DialogueFixture, which are created in the
+      // same second as this one: lists sorted by creation time (e.g. "Alle
+      // tidlige dialoger") would otherwise order them at random.
+      'created' => strtotime('-1 hour'),
     ]);
     $dialogue->save();
     $this->addReference('node:dialogue:' . self::TITLE, $dialogue);
