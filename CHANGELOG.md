@@ -8,6 +8,13 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [4.18.9] -
 
+* [PR-713](https://github.com/itk-dev/deltag.aarhus.dk/pull/713)
+  * Dialogue report: categories and the input in them are sorted by interactions (input, agree votes and comments),
+    most first
+  * Dialogue report: each category shows its share of all interactions as a percentage and a bar
+  * Dialogue report: agree votes and comments are shown below the input's title and the comments' heading
+  * Dialogue report: guidance and explanations are shown in the same info box everywhere
+  * Dialogue report: bigger navigation icons
 * [PR-711](https://github.com/itk-dev/deltag.aarhus.dk/pull/711)
   * Project timeline: placement at the top or the bottom of the project page
   * Project timeline: upcoming items at the top of the vertical timeline
