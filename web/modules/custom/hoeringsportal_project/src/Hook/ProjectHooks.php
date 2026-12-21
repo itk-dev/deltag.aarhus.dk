@@ -82,15 +82,19 @@ class ProjectHooks {
         }
       }
 
-      $variables['timeline_items'][] = $this->helper->addNowAsTimelineItem($now);
+      $statusText = $variables['node']->hasField('field_timeline_status_text') ? $variables['node']->field_timeline_status_text->value : NULL;
+      $variables['timeline_items'][] = $this->helper->addNowAsTimelineItem($now, $statusText);
+      // Oldest first; the vertical view shows them newest first.
       usort($variables['timeline_items'], static fn(array $a, array $b): int => $a['date'] <=> $b['date']);
 
+      // In the vertical view's order. STATUS_CURRENT is only used for the
+      // "today" item.
       $variables['legend_items'] = [
-        ['status' => self::STATUS_COMPLETED, 'label' => $this->t('Finished')],
-        ['status' => self::STATUS_CURRENT, 'label' => $this->t('In progress')],
-        ['status' => self::STATUS_IN_PROGRESS, 'label' => $this->t('In progress')],
-        ['status' => self::STATUS_NOTE, 'label' => $this->t('Note')],
         ['status' => self::STATUS_UPCOMING, 'label' => $this->t('Upcoming')],
+        ['status' => self::STATUS_CURRENT, 'label' => $this->t('Today')],
+        ['status' => self::STATUS_IN_PROGRESS, 'label' => $this->t('In progress')],
+        ['status' => self::STATUS_COMPLETED, 'label' => $this->t('Finished')],
+        ['status' => self::STATUS_NOTE, 'label' => $this->t('Note')],
       ];
     }
   }

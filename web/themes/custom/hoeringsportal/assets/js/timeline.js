@@ -85,6 +85,7 @@
     // Initialize components
     initViewToggle();
     initMiniNavigation();
+    initMiniNavPreview();
     initCarousel();
     initScrollTracking();
     initKeyboardNavigation();
@@ -168,6 +169,69 @@
             }, 500);
           }
         });
+      });
+    }
+
+    /**
+     * Show a dot's card next to the mini navigation on hover and focus.
+     *
+     * The preview is a copy of the card in the vertical view, without
+     * anything that identifies it as that card or makes it interactive.
+     */
+    function initMiniNavPreview() {
+      if (!elements.miniNav || !elements.verticalPanel) {
+        return;
+      }
+
+      const preview = document.createElement("div");
+      preview.className = "project-timeline-mini-nav__preview";
+      // The links have the item's title as their label already.
+      preview.setAttribute("aria-hidden", "true");
+      elements.miniNav.appendChild(preview);
+      elements.miniNav.classList.add("has-preview");
+
+      const show = (link) => {
+        const card = elements.verticalPanel.querySelector(
+          `.project-timeline__cards [data-card-id="${link.dataset.navLink}"]`,
+        );
+        if (!card) {
+          return;
+        }
+
+        const copy = card.cloneNode(true);
+        [copy, ...copy.querySelectorAll("[id]")].forEach((element) => {
+          element.removeAttribute("id");
+        });
+        copy.removeAttribute("data-timeline-card");
+        copy.removeAttribute("data-card-id");
+        copy.querySelectorAll("a, button").forEach((element) => {
+          element.setAttribute("tabindex", "-1");
+        });
+        preview.replaceChildren(copy);
+
+        // Center the preview on the dot, but keep it inside the viewport.
+        const navRect = elements.miniNav.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+        const height = preview.offsetHeight;
+        const margin = 16;
+        const center = linkRect.top + linkRect.height / 2;
+        const top = Math.max(
+          margin,
+          Math.min(center - height / 2, window.innerHeight - height - margin),
+        );
+        preview.style.top = `${top - navRect.top}px`;
+        preview.classList.add("is-visible");
+      };
+
+      const hide = () => {
+        preview.classList.remove("is-visible");
+      };
+
+      elements.navLinks.forEach((link) => {
+        link.addEventListener("mouseenter", () => show(link));
+        link.addEventListener("focus", () => show(link));
+        link.addEventListener("mouseleave", hide);
+        link.addEventListener("blur", hide);
       });
     }
 

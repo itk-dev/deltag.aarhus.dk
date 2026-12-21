@@ -278,8 +278,9 @@ $timeline-accents: (
     top: 0;
     bottom: 0;
     width: var(--timeline-line-width);
+    // Newest first: upcoming (light) at the top, past (dark) below.
     background: linear-gradient(
-      180deg,
+      0deg,
       var(--primitive-gray-800) 0%,
       var(--primitive-gray-800) 72%,
       var(--border-default) 80%,
@@ -759,9 +760,11 @@ $mini-nav-dot-size: 10px;
     background: var(--border-default);
   }
 
-  // Connecting line colors based on progress - dark for completed and notes
+  // Connecting line colors based on progress. Newest first, so the line
+  // below an item leads back in time: dark below everything not upcoming.
   &:has(.project-timeline-mini-nav__link--completed)::after,
   &:has(.project-timeline-mini-nav__link--in_progress)::after,
+  &:has(.project-timeline-mini-nav__link--current)::after,
   &:has(.project-timeline-mini-nav__link--note)::after {
     background: var(--primitive-gray-800);
   }
@@ -821,6 +824,43 @@ $mini-nav-dot-size: 10px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease;
+}
+
+// Hover preview: a copy of the dot's card (timeline.js), shown instead of the
+// label.
+$mini-nav-preview-width: 360px;
+
+.project-timeline-mini-nav.has-preview .project-timeline-mini-nav__label {
+  display: none;
+}
+
+.project-timeline-mini-nav__preview {
+  position: absolute;
+  right: calc(100% + #{$spacer});
+  top: 0;
+  width: $mini-nav-preview-width;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  // The card without its place on the timeline.
+  .project-timeline-card {
+    display: block;
+    margin: 0;
+  }
+
+  .project-timeline-card::after,
+  .project-timeline-card__connector {
+    display: none;
+  }
+
+  .project-timeline-card__content {
+    width: 100%;
+  }
 }
 
 // Mini nav status colors
@@ -997,6 +1037,12 @@ $carousel-padding-horizontal: ($spacer * 2.25); // 36px
     box-sizing: border-box;
   }
 
+  &--in_progress {
+    background: var(--bg-primary);
+    border: 2px solid var(--timeline-status-completed);
+    box-sizing: border-box;
+  }
+
   &--upcoming {
     background: var(--timeline-status-upcoming);
   }
@@ -1165,6 +1211,11 @@ $carousel-padding-horizontal: ($spacer * 2.25); // 36px
   &--current .project-timeline-legend__dot {
     background: var(--bg-primary);
     border: 2px solid var(--timeline-status-current);
+  }
+
+  &--in_progress .project-timeline-legend__dot {
+    background: var(--bg-primary);
+    border: 2px solid var(--timeline-status-completed);
   }
 
   &--upcoming .project-timeline-legend__dot {

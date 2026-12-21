@@ -8,13 +8,17 @@
  *   description, status (completed|current|upcoming|note), image, link,
  *   linkText, accentColor (pink|blue|null).
  * - legend_items: Array of legend items with: status, label, color.
- * - default_view: Default view mode ('vertical' or 'horizontal').
  * - title: Optional timeline title (defaults to 'Projektets tidslinje').
  * - description: Optional timeline description.
  */
 #}
 
-{% set default_view = 'vertical' %}
+{# Without the "today" marker, which isn't a slide. #}
+{% set slide_items = (timeline_items|default([]))|filter(item => not item.is_today_marker|default(false)) %}
+{# Many items make a long vertical timeline: show the horizontal one instead. Mobile always shows the horizontal one (timeline.js). #}
+{% set default_view = slide_items|length >= 8 ? 'horizontal' : 'vertical' %}
+{# The vertical view and its navigation show upcoming items at the top. #}
+{% set vertical_items = (timeline_items|default([]))|reverse %}
 
 <section
   class="project-timeline"
@@ -72,18 +76,17 @@
   >
     <div class="project-timeline__vertical-wrapper">
       {# Mini navigation sidebar #}
-      {{ include(directory ~ '/templates/components/project-timeline-mini-nav.html.twig', {items: timeline_items}) }}
+      {{ include(directory ~ '/templates/components/project-timeline-mini-nav.html.twig', {items: vertical_items}) }}
       {# Timeline cards #}
       <div class="project-timeline__cards">
-        {% for item in timeline_items %}
+        {% for item in vertical_items %}
           {{ include(directory ~ '/templates/components/project-timeline-card.html.twig', {item: item}) }}
         {% endfor %}
       </div>
     </div>
   </div>
 
-  {# Horizontal view (carousel) #}
-  {% set slide_items = (timeline_items|default([]))|filter(item => not item.is_today_marker|default(false)) %}
+  {# Horizontal view (carousel), oldest first #}
   <div
     id="project-timeline-horizontal"
     class="project-timeline__horizontal"
