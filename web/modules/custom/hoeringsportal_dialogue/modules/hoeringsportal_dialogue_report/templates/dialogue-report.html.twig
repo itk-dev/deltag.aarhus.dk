@@ -34,11 +34,17 @@
   {% endif %}
 
   <section id="statistik">
-    <p>{{ 'Click on a category to see all input within the subject'|t }}</p>
+    {{ helpers.info_box('Click on a category to see all input within the subject'|t) }}
     <div class="card-grid">
       {% for tid, category in categories %}
         <div class="category-card" id="stat-{{ tid }}">
           <h3>{{ category.term.label }}</h3>
+          {# A category with interactions that rounds to 0 % isn't shown as 0 %. #}
+          <p class="share">
+            <span class="share__value">{{ category.interaction_share == 0 and category.interaction_count > 0 ? '< 1' : category.interaction_share }} %</span>
+            <span class="share__label">{{ 'of all interactions'|t }}</span>
+            <span class="share__bar" aria-hidden="true"><span style="width: {{ category.interaction_share }}%"></span></span>
+          </p>
           <ul class="counts">
             <li>{{ helpers.icon('input') }}{{ helpers.input_count(category.proposal_count) }}</li>
             <li>{{ helpers.icon('agree') }}{{ helpers.agree_count(category.like_count) }}</li>
@@ -50,14 +56,14 @@
         </div>
       {% endfor %}
     </div>
-    <p class="info">{{ helpers.icon('info') }}{{ 'The numbers show the total input, agree votes and comments in each category.'|t }}</p>
+    {{ helpers.info_box('The numbers show the total input, agree votes and comments in each category. The percentage is the category’s share of all input, agree votes and comments in the report; input in several categories counts in each.'|t) }}
   </section>
 
   {% for tid, category in categories|filter(category => category.proposals) %}
     <section class="category" id="kategori-{{ tid }}">
       {{ helpers.nav([{label: frontpage, href: '#top'}, {label: category.term.label}], '#stat-' ~ tid, frontpage) }}
       <h2>{{ category.term.label }}</h2>
-      <p class="intro">{{ 'Here is all the input about @category. Click on an input to see its comments.'|t({'@category': category.term.label}) }}</p>
+      {{ helpers.info_box('Here is all the input about @category. Click on an input to see its comments.'|t({'@category': category.term.label})) }}
       <ul class="input-list">
         {% for proposal in category.proposals %}
           <li>
@@ -75,15 +81,18 @@
           </li>
         {% endfor %}
       </ul>
-      <p class="note">{{ helpers.icon('info') }}{{ 'The numbers show agree votes and comments for each input.'|t }}</p>
+      {{ helpers.info_box('The numbers show agree votes and comments for each input. The input with the most agree votes and comments is first.'|t) }}
     </section>
 
     {% for proposal in category.proposals %}
       <article class="proposal" id="forslag-{{ tid }}-{{ proposal.node.id }}">
         {{ helpers.nav([{label: frontpage, href: '#top'}, {label: category.term.label, href: '#kategori-' ~ tid}, {label: proposal.node.label}], '#kategori-' ~ tid, frontpage) }}
-        <h3 class="proposal-title">{{ proposal.node.label }}</h3>
+        <div class="heading-with-count">
+          <h3 class="proposal-title">{{ proposal.node.label }}</h3>
+          <span class="heading-count">{{ helpers.icon('agree') }}{{ helpers.agree_count(proposal.like_count) }}</span>
+        </div>
         {% if proposal.category_count > 1 %}
-          <p class="info">{{ helpers.icon('info') }}{{ 'Displayed multiple times'|t }}</p>
+          {{ helpers.info_box('Displayed multiple times'|t) }}
         {% endif %}
         <div class="text">{{ proposal.node.field_dialogue_proposal_descr.value }}</div>
 
@@ -98,15 +107,13 @@
           </div>
         {% endif %}
 
-        <div class="summary">
-          <span>{{ helpers.icon('agree') }}{{ helpers.agree_count(proposal.like_count) }}</span>
-          <span>{{ helpers.icon('comment') }}{{ helpers.comment_count(proposal.comment_count) }}</span>
-        </div>
-
-        {% if proposal.comments %}
+        <div class="heading-with-count">
           <h4>{{ 'Comments'|t }}</h4>
+          <span class="heading-count">{{ helpers.icon('comment') }}{{ helpers.comment_count(proposal.comment_count) }}</span>
+        </div>
+        {% if proposal.comments %}
           {{ helpers.comment_tree(proposal.comments) }}
-          <p class="note">{{ helpers.icon('info') }}{{ 'The numbers show agree votes on each comment.'|t }}</p>
+          {{ helpers.info_box('The numbers show agree votes on each comment.'|t) }}
         {% endif %}
       </article>
     {% endfor %}

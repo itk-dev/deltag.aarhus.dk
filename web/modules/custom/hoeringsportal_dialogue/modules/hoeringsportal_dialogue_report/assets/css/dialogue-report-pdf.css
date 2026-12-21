@@ -7,7 +7,7 @@ body {
 .input-card,
 .comment-card,
 .report-image,
-.summary {
+.info-box {
   break-inside: avoid;
 }
 
@@ -15,12 +15,21 @@ body {
   break-before: page;
 }
 
-/* Keep a proposal's breadcrumb and title on the same page as its text. */
+/* Keep a proposal's breadcrumb and title on the same page as its text, and
+   the comments' heading with the comments. */
 .proposal .report-nav,
-.proposal-title {
+.proposal .heading-with-count {
   break-after: avoid;
 }
 
 a {
   text-decoration: none;
+}
+
+/* Chromium leaves out background colors in PDFs unless told otherwise; the
+   share bar is drawn with them. */
+.share__bar,
+.share__bar span,
+.info-box {
+  print-color-adjust: exact;
 }

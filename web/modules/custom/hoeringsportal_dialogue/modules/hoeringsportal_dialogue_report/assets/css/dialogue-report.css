@@ -5,6 +5,7 @@
   --divider: #cfe0e2;
   --card-bg: #f0f5f5;
   --note-bg: #e9f1f5;
+  --note-border: #8fb5c4;
   --line: #dde6e8;
   --muted: #555;
 }
@@ -128,20 +129,62 @@ h2 {
 }
 
 .see-all .icon {
+  width: 1.4em;
+  height: 1.4em;
   margin: 0 0 0 0.35em;
+  vertical-align: -0.35em;
 }
 
-.info {
-  color: var(--muted);
-  font-size: 0.9em;
-}
-
-.note {
-  margin-top: 1.5rem;
+/* Guidance and explanations: one box style everywhere. */
+.info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 1rem 0;
   padding: 0.75rem 1rem;
+  border-left: 4px solid var(--note-border);
   border-radius: 0.5rem;
   background: var(--note-bg);
-  font-size: 0.9em;
+}
+
+.info-box .icon {
+  width: 1.35em;
+  height: 1.35em;
+  margin: 0;
+  color: var(--heading);
+}
+
+/* Share of all interactions */
+.share {
+  margin: 0 0 0.75rem;
+}
+
+.share__value {
+  margin-right: 0.35em;
+  color: var(--heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.share__label {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.share__bar {
+  display: block;
+  height: 0.4rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  background: var(--divider);
+}
+
+.share__bar span {
+  display: block;
+  height: 100%;
+  background: var(--heading);
 }
 
 /* Navigation */
@@ -173,6 +216,13 @@ h2 {
 
 .nav-links .icon-link + .icon-link {
   margin-left: 1em;
+}
+
+/* Draft: bigger navigation icons. */
+.icon-link .icon {
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: -0.4em;
 }
 
 /* Category: list of input */
@@ -229,6 +279,12 @@ h2 {
   margin-top: 0.25rem;
 }
 
+.input-card .icon--chevron {
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0;
+}
+
 /* Input: full proposal */
 
 .proposal {
@@ -261,22 +317,28 @@ h2 {
   border-radius: 0.5rem;
 }
 
-.summary {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 1.5rem 0;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font-size: 1.15em;
+/* A count next to its heading: agree votes by the input's title, comments
+   by the comments' heading. */
+.heading-with-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
 }
 
-.summary span {
-  text-align: center;
+.heading-with-count h3,
+.heading-with-count h4 {
+  margin-right: auto;
 }
 
-.summary span + span {
-  border-left: 1px solid var(--line);
+.heading-count {
+  color: var(--muted);
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+.heading-with-count h4 {
+  margin-top: 2rem;
 }
 
 .comment-list {

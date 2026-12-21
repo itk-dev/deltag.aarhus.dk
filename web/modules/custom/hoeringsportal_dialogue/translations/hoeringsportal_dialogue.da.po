@@ -210,16 +210,24 @@ msgstr "Vis forslag på kort"
 msgid "The PDF could not be created. Please try again."
 msgstr "PDF'en kunne ikke oprettes. Prøv igen."
 
-msgid "The numbers show agree votes and comments for each input."
-msgstr "Tallene viser Enig og kommentarer til det enkelte input."
+msgid ""
+"The numbers show agree votes and comments for each input. The input with "
+"the most agree votes and comments is first."
+msgstr ""
+"Tallene viser Enig og kommentarer til det enkelte input. Input med flest "
+"Enig og kommentarer står først."
 
 msgid "The numbers show agree votes on each comment."
 msgstr "Tallene viser Enig på hver kommentar."
 
 msgid ""
 "The numbers show the total input, agree votes and comments in each "
-"category."
-msgstr "Tallene viser samlede input, Enig og kommentarer i hver kategori."
+"category. The percentage is the category’s share of all input, agree votes "
+"and comments in the report; input in several categories counts in each."
+msgstr ""
+"Tallene viser samlede input, Enig og kommentarer i hver kategori. Procenten "
+"er kategoriens andel af alle input, Enig og kommentarer i rapporten; input i "
+"flere kategorier tæller med i hver af dem."
 
 msgid "View all proposals"
 msgstr "Se alle forslag"
@@ -244,6 +252,9 @@ msgstr "synes om"
 
 msgid "now"
 msgstr "nu"
+
+msgid "of all interactions"
+msgstr "af alle interaktioner"
 
 msgid "optional"
 msgstr "valgfrit"
