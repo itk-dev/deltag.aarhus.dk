@@ -1204,8 +1204,14 @@ $carousel-padding-horizontal: ($spacer * 2.25); // 36px
   gap: ($spacer * 0.5);
 
   // Status color variants
+  // Finished items take their type's color: green (e.g. hearings) or pink
+  // (events).
   &--completed .project-timeline-legend__dot {
-    background: var(--timeline-status-completed);
+    background: linear-gradient(
+      135deg,
+      var(--timeline-accent-green) 50%,
+      var(--timeline-accent-pink) 50%
+    );
   }
 
   &--current .project-timeline-legend__dot {
@@ -1213,9 +1219,18 @@ $carousel-padding-horizontal: ($spacer * 2.25); // 36px
     border: 2px solid var(--timeline-status-current);
   }
 
+  // A ring, like "completed" in the type's color: white inside the border,
+  // the split color under the transparent border.
   &--in_progress .project-timeline-legend__dot {
-    background: var(--bg-primary);
-    border: 2px solid var(--timeline-status-completed);
+    background:
+      linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
+      linear-gradient(
+          135deg,
+          var(--timeline-accent-green) 50%,
+          var(--timeline-accent-pink) 50%
+        )
+        border-box;
+    border: 2px solid transparent;
   }
 
   &--upcoming .project-timeline-legend__dot {
