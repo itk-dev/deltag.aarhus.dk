@@ -9,8 +9,15 @@ export type VisualPage = {
   path: string;
   /** Screenshot only this element (the first match); leave out for the whole page. */
   selector?: string;
-  /** Selectors to paint over: things that change on every run, like dates. */
+  /** Selectors to paint over: things that change between runs, like dates. */
   mask?: string[];
+  /**
+   * Elements whose text changes between runs and whose size matters, e.g.
+   * dates in a table column or in text that wraps: selector → text. The
+   * elements get the text, so their size and line wrapping don't vary, and
+   * are masked. Use a text in the same format and of a typical length.
+   */
+  fixedText?: Record<string, string>;
   /** The expected HTTP status, for pages that aren't 2xx on purpose (e.g. 404). */
   status?: number;
   /** Runs after the page has loaded, before the screenshot, e.g. to open a menu. */
@@ -70,8 +77,8 @@ export const users: VisualUser[] = [
       {
         name: 'citizen-proposals',
         path: '/borgerforslag',
-        // The end date on the cards.
-        mask: ['.card strong.ms-1'],
+        // The end date on the cards, which wraps.
+        fixedText: { '.card strong.ms-1': 'Onsdag d. 1. januar 2000' },
       },
       { name: 'projects', path: '/projekter' },
       {
@@ -90,9 +97,13 @@ export const users: VisualUser[] = [
       {
         name: 'hearing',
         path: '/hoering/hoering-1',
+        // The decision's council meeting date in the banner, whose text wraps
+        // on narrow screens.
+        fixedText: {
+          '.header-notification .container > div':
+            'Fra byrådsmødet d. 1. januar 2000 er der en offentliggørelse vedrørende denne høring: afvist Læs hele offentliggørelsen',
+        },
         mask: [
-          // The decision's council meeting date in the banner.
-          '.header-notification .container > div',
           // Startdato and Svarfrist in the sidebar.
           '.group-right time',
           // The hearing id is "H" and the node id, which depends on how much
@@ -117,6 +128,18 @@ export const users: VisualUser[] = [
         path: '/project/timeline-demo-project',
         // The month on each timeline card.
         mask: ['.project-timeline-card__date-wrapper'],
+        // The month and year under the horizontal timeline's dots (not
+        // "today"), whose widths place the dots.
+        fixedText: {
+          '.project-timeline__horizontal-dot:not([data-today-marker]) + .project-timeline__horizontal-label .project-timeline__horizontal-month':
+            'Jan',
+          '.project-timeline__horizontal-year': '2000',
+        },
+        // On mobile, timeline.js centers the active dot by the labels' widths:
+        // have it measure the fixed texts (it does on resize).
+        prepare: async (page) => {
+          await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+        },
       },
       { name: 'project-all-sections', path: '/project/project-all-content-sections' },
       { name: 'login', path: '/user/login' },
@@ -128,7 +151,7 @@ export const users: VisualUser[] = [
     password: 'hearing_editor-password',
     pages: [
       // The "Opdateret" column.
-      { name: 'admin-content', path: '/admin/content', mask: ['td.views-field-changed'] },
+      { name: 'admin-content', path: '/admin/content', fixedText: { 'td.views-field-changed': '01/01/2000 - 00:00' } },
       {
         name: 'add-hearing',
         path: '/node/add/hearing',
@@ -150,7 +173,11 @@ export const users: VisualUser[] = [
     password: 'dialogue_editor-password',
     pages: [
       // The "Oprettelsesdato" column.
-      { name: 'dialogue-proposals', path: '/admin/content/dialogue-proposal', mask: ['td.views-field-created'] },
+      {
+        name: 'dialogue-proposals',
+        path: '/admin/content/dialogue-proposal',
+        fixedText: { 'td.views-field-created': '2000-01-01 00:00:00' },
+      },
       {
         name: 'dialogue-proposal-replies',
         // The list sorts by "Opdateret", and the fixtures create every reply
@@ -158,7 +185,7 @@ export const users: VisualUser[] = [
         // order, varies. The "Kommentar" filter narrows it to one reply.
         path: '/admin/content/dialogue-proposal/replies?author_name=Kommentar%208%20til%20forslag%20161',
         // The "Opdateret" column.
-        mask: ['td.views-field-changed'],
+        fixedText: { 'td.views-field-changed': '01/01/2000 - 00:00' },
       },
     ],
   },
