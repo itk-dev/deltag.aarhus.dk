@@ -10,6 +10,9 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 * [PR-710](https://github.com/itk-dev/deltag.aarhus.dk/pull/710)
   * Added visual regression testing
+  * Added `task fixtures:load -- --no-pretix` to load fixtures without pretix: the public meetings with pretix signup
+    are now in the `hoeringsportal_public_meeting_pretix_fixtures` module
+  * Fixed fixtures so they load the same every time (menu item dependency, order of dialogues)
 
 ## [4.18.8] - 2026-12-17
 
