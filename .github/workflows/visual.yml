@@ -59,6 +59,16 @@ jobs:
         # --yes: Task refuses the task's prompt without a terminal.
         run: task --yes fixtures:load -- --no-pretix
 
+      # Drupal caches each page's JavaScript assets, including its JavaScript
+      # translations, on the first visit (cf. core's AssetResolver), and on a
+      # fresh site that first visit can miss translations (e.g. "Show all
+      # columns" in English). Visit every page once, ignoring the result, and
+      # clear the caches, as has long happened on a developer's site.
+      - name: Warm up the site
+        run: |
+          task visual:test -- --reporter=dot || true
+          task drush -- cache:rebuild
+
       - name: Compare the site with the screenshots
         run: task visual:test
 
