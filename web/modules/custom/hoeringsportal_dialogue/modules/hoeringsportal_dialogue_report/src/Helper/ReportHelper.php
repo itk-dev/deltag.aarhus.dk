@@ -27,13 +27,19 @@ class ReportHelper {
    * them, so category totals can add up to more than the dialogue's totals.
    * Only categories offered by the dialogue are used.
    *
+   * A category's interactions are its proposals, their agree votes and their
+   * comments; a proposal's are its agree votes and comments. Categories are
+   * sorted by interactions, most first, and so are the proposals in each.
+   *
    * @param \Drupal\node\NodeInterface $dialogue
    *   A dialogue node.
    *
    * @return array
    *   Categories, keyed by taxonomy term id, each an array with:
    *   - term: TermInterface.
-   *   - proposal_count, like_count, comment_count: int.
+   *   - proposal_count, like_count, comment_count, interaction_count: int.
+   *   - interaction_share: int, the category's percentage of all categories'
+   *     interactions; the shares add up to 100 (unless there are none).
    *   - proposals: list of arrays with node, like_count, comment_count,
    *     category_count (number of categories it is listed under) and
    *     comments (tree).
@@ -80,16 +86,71 @@ class ReportHelper {
     foreach ($categories as $term) {
       $tid = (int) $term->id();
       $entries = $entriesByCategory[$tid] ?? [];
+      // Most interactions first; usort is stable, so ties stay oldest first.
+      usort($entries, static fn(array $a, array $b): int => ($b['like_count'] + $b['comment_count']) <=> ($a['like_count'] + $a['comment_count']));
+      $likeCount = array_sum(array_column($entries, 'like_count'));
+      $commentCount = array_sum(array_column($entries, 'comment_count'));
       $report[$tid] = [
         'term' => $term,
         'proposal_count' => count($entries),
-        'like_count' => array_sum(array_column($entries, 'like_count')),
-        'comment_count' => array_sum(array_column($entries, 'comment_count')),
+        'like_count' => $likeCount,
+        'comment_count' => $commentCount,
+        'interaction_count' => count($entries) + $likeCount + $commentCount,
         'proposals' => $entries,
       ];
     }
 
+    $shares = $this->getShares(array_map(static fn(array $category): int => $category['interaction_count'], $report));
+    foreach ($report as $tid => &$category) {
+      $category['interaction_share'] = $shares[$tid] ?? 0;
+    }
+    unset($category);
+
+    // Most interactions first; uasort is stable, so ties keep the dialogue's
+    // order.
+    uasort($report, static fn(array $a, array $b): int => $b['interaction_count'] <=> $a['interaction_count']);
+
     return $report;
+  }
+
+  /**
+   * Get whole percentages of a total that add up to 100.
+   *
+   * Rounding each percentage on its own can add up to 99 or 101. Instead,
+   * every value gets its rounded-down percentage, and the points left go to
+   * the values with the largest remainders (the largest remainder method).
+   *
+   * @param array<int|string, int> $values
+   *   The values, keyed by anything.
+   *
+   * @return array<int|string, int>
+   *   The percentages, with the values' keys; all 0 if the values add up to 0.
+   */
+  private function getShares(array $values): array {
+    $total = array_sum($values);
+    if ($total <= 0) {
+      return array_map(static fn(): int => 0, $values);
+    }
+
+    $shares = [];
+    $remainders = [];
+    foreach ($values as $key => $value) {
+      $exact = 100 * $value / $total;
+      $shares[$key] = (int) floor($exact);
+      $remainders[$key] = $exact - $shares[$key];
+    }
+
+    arsort($remainders);
+    $left = 100 - array_sum($shares);
+    foreach (array_keys($remainders) as $key) {
+      if ($left <= 0) {
+        break;
+      }
+      $shares[$key]++;
+      $left--;
+    }
+
+    return $shares;
   }
 
   /**

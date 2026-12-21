@@ -26,6 +26,11 @@
   {% trans %}1 comment{% plural count %}{{ count }} comments{% endtrans %}
 {%- endmacro %}
 
+{# Guidance and explanations: the same box with an info icon everywhere. #}
+{% macro info_box(text) %}
+  <p class="info-box">{{ _self.icon('info') }}<span>{{ text }}</span></p>
+{% endmacro %}
+
 {% macro image(src, alt, width, height) %}
   <figure class="report-image">
     <img src="{{ src }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}">
