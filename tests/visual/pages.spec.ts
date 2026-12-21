@@ -55,6 +55,9 @@ for (const { user, password, pages } of users) {
         // E.g. open a menu before the screenshot.
         await prepare?.(page);
 
+        // Move the mouse outside the page, so nothing is hovered.
+        await page.mouse.move(-1, -1);
+
         // [user--]name.png; the config adds --desktop or --mobile.
         const file = user === 'anonymous' ? `${name}.png` : `${user}--${name}.png`;
         const options = { mask: mask.map((s) => page.locator(s)) };
